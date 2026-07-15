@@ -34,33 +34,33 @@ $$(OBJ)/.$(1)-$(3)-configure: $$(OBJ)/.wine-$$(HOST_ARCH)-tools
 	    -e '/^libdir/c libdir = $$($(2)_$(3)_LIBDIR)' \
 	    -e '/^toolsdir/c toolsdir = $$(WINE_$$(HOST_ARCH)_OBJ)' \
 	    \
-	    -e '/^CFLAGS/c CFLAGS = $$($(2)_$(3)_INCFLAGS) $$($(2)_CFLAGS) $$($(3)_CFLAGS) $$(CFLAGS) $$($(2)_$(3)_CFLAGS)' \
-	    -e '/^CPPFLAGS/c CPPFLAGS = $$($(2)_$(3)_INCFLAGS) $$($(2)_CFLAGS) $$($(3)_CFLAGS) $$(CFLAGS) $$($(2)_$(3)_CFLAGS)' \
-	    -e '/^CXXFLAGS/c CXXFLAGS = $$($(2)_$(3)_INCFLAGS) -std=c++17 $$($(2)_CFLAGS) $$($(3)_CFLAGS) $$(CFLAGS) $$($(2)_$(3)_CFLAGS)' \
+	    -e '/^CFLAGS/c CFLAGS = $$($(2)_$(3)_INCFLAGS) $$(CFLAGS) $$($(2)_CFLAGS) $$($(3)_CFLAGS) $$($(2)_$(3)_CFLAGS)' \
+	    -e '/^CPPFLAGS/c CPPFLAGS = $$($(2)_$(3)_INCFLAGS) $$(CFLAGS) $$($(2)_CFLAGS) $$($(3)_CFLAGS) $$($(2)_$(3)_CFLAGS)' \
+	    -e '/^CXXFLAGS/c CXXFLAGS = $$($(2)_$(3)_INCFLAGS) -std=c++17 $$(CFLAGS) $$($(2)_CFLAGS) $$($(3)_CFLAGS) $$($(2)_$(3)_CFLAGS)' \
 	    -e '/^LDFLAGS/c LDFLAGS = $$($(2)_$(3)-unix_LIBFLAGS) $$($(2)_$(3)_LIBFLAGS) $$($(2)_LDFLAGS) $$($(3)_LDFLAGS) $$(LDFLAGS)' \
 	    \
 	    -e '/^x86_64_CC/a x86_64_CXX = $$(x86_64-windows_TARGET)-g++' \
-	    -e '/^x86_64_CFLAGS/c x86_64_CFLAGS = $$($(2)_x86_64_INCFLAGS) $$($(2)_CFLAGS) $$(x86_64_CFLAGS) $$(CFLAGS) $$($(2)_x86_64_CFLAGS)' \
-	    -e '/^x86_64_CPPFLAGS/c x86_64_CPPFLAGS = $$($(2)_x86_64_INCFLAGS) $$($(2)_CFLAGS) $$(x86_64_CFLAGS) $$(CFLAGS) $$($(2)_x86_64_CFLAGS)' \
-	    -e '/^x86_64_CXXFLAGS/c x86_64_CXXFLAGS = $$($(2)_x86_64_INCFLAGS) -std=c++17 $$($(2)_CFLAGS) $$(x86_64_CFLAGS) $$(CFLAGS) $$($(2)_x86_64_CFLAGS)' \
+	    -e '/^x86_64_CFLAGS/c x86_64_CFLAGS = $$($(2)_x86_64_INCFLAGS) $$(CFLAGS) $$($(2)_CFLAGS) $$(x86_64_CFLAGS) $$($(2)_x86_64_CFLAGS)' \
+	    -e '/^x86_64_CPPFLAGS/c x86_64_CPPFLAGS = $$($(2)_x86_64_INCFLAGS) $$(CFLAGS) $$($(2)_CFLAGS) $$(x86_64_CFLAGS) $$($(2)_x86_64_CFLAGS)' \
+	    -e '/^x86_64_CXXFLAGS/c x86_64_CXXFLAGS = $$($(2)_x86_64_INCFLAGS) -std=c++17 $$(CFLAGS) $$($(2)_CFLAGS) $$(x86_64_CFLAGS) $$($(2)_x86_64_CFLAGS)' \
 	    -e '/^x86_64_LDFLAGS/c x86_64_LDFLAGS = $$($(2)_x86_64-windows_LIBFLAGS) $$($(2)_x86_64_LIBFLAGS) $$(x86_64_LDFLAGS) $$(LDFLAGS)' \
 	    \
 	    -e '/^i386_CC/a i386_CXX = $$(i386-windows_TARGET)-g++' \
-	    -e '/^i386_CFLAGS/c i386_CFLAGS = $$($(2)_i386_INCFLAGS) $$($(2)_CFLAGS) $$(i386_CFLAGS) $$(CFLAGS) $$($(2)_i386_CFLAGS)' \
-	    -e '/^i386_CPPFLAGS/c i386_CPPFLAGS = $$($(2)_i386_INCFLAGS) $$($(2)_CFLAGS) $$(i386_CFLAGS) $$(CFLAGS) $$($(2)_i386_CFLAGS)' \
-	    -e '/^i386_CXXFLAGS/c i386_CXXFLAGS = $$($(2)_i386_INCFLAGS) -std=c++17 $$($(2)_CFLAGS) $$(i386_CFLAGS) $$(CFLAGS) $$($(2)_i386_CFLAGS)' \
+	    -e '/^i386_CFLAGS/c i386_CFLAGS = $$($(2)_i386_INCFLAGS) $$(CFLAGS) $$($(2)_CFLAGS) $$(i386_CFLAGS) $$($(2)_i386_CFLAGS)' \
+	    -e '/^i386_CPPFLAGS/c i386_CPPFLAGS = $$($(2)_i386_INCFLAGS) $$(CFLAGS) $$($(2)_CFLAGS) $$(i386_CFLAGS) $$($(2)_i386_CFLAGS)' \
+	    -e '/^i386_CXXFLAGS/c i386_CXXFLAGS = $$($(2)_i386_INCFLAGS) -std=c++17 $$(CFLAGS) $$($(2)_CFLAGS) $$(i386_CFLAGS) $$($(2)_i386_CFLAGS)' \
 	    -e '/^i386_LDFLAGS/c i386_LDFLAGS = $$($(2)_i386-windows_LIBFLAGS) $$($(2)_i386_LIBFLAGS) $$(i386_LDFLAGS) $$(LDFLAGS)' \
 	    \
 	    -e '/^aarch64_CC/a aarch64_CXX = $$(aarch64-windows_TARGET)-g++' \
-	    -e '/^aarch64_CFLAGS/c aarch64_CFLAGS = $$($(2)_aarch64_INCFLAGS) $$($(2)_CFLAGS) $$(aarch64_CFLAGS) $$(CFLAGS) $$($(2)_aarch64_CFLAGS)' \
-	    -e '/^aarch64_CPPFLAGS/c aarch64_CPPFLAGS = $$($(2)_aarch64_INCFLAGS) $$($(2)_CFLAGS) $$(aarch64_CFLAGS) $$(CFLAGS) $$($(2)_aarch64_CFLAGS)' \
-	    -e '/^aarch64_CXXFLAGS/c aarch64_CXXFLAGS = $$($(2)_aarch64_INCFLAGS) -std=c++17 $$($(2)_CFLAGS) $$(aarch64_CFLAGS) $$(CFLAGS) $$($(2)_aarch64_CFLAGS)' \
+	    -e '/^aarch64_CFLAGS/c aarch64_CFLAGS = $$($(2)_aarch64_INCFLAGS) $$(CFLAGS) $$($(2)_CFLAGS) $$(aarch64_CFLAGS) $$($(2)_aarch64_CFLAGS)' \
+	    -e '/^aarch64_CPPFLAGS/c aarch64_CPPFLAGS = $$($(2)_aarch64_INCFLAGS) $$(CFLAGS) $$($(2)_CFLAGS) $$(aarch64_CFLAGS) $$($(2)_aarch64_CFLAGS)' \
+	    -e '/^aarch64_CXXFLAGS/c aarch64_CXXFLAGS = $$($(2)_aarch64_INCFLAGS) -std=c++17 $$(CFLAGS) $$($(2)_CFLAGS) $$(aarch64_CFLAGS) $$($(2)_aarch64_CFLAGS)' \
 	    -e '/^aarch64_LDFLAGS/c aarch64_LDFLAGS = $$($(2)_aarch64_LIBFLAGS) $$(aarch64_LDFLAGS) $$(LDFLAGS)' \
 	    \
 	    -e '/^arm64ec_CC/a arm64ec_CXX = $$(arm64ec-windows_TARGET)-g++' \
-	    -e '/^arm64ec_CFLAGS/c arm64ec_CFLAGS = $$($(2)_arm64ec_INCFLAGS) $$($(2)_CFLAGS) $$(arm64ec_CFLAGS) $$(CFLAGS) $$($(2)_arm64ec_CFLAGS)' \
-	    -e '/^arm64ec_CPPFLAGS/c arm64ec_CPPFLAGS = $$($(2)_arm64ec_INCFLAGS) $$($(2)_CFLAGS) $$(arm64ec_CFLAGS) $$(CFLAGS) $$($(2)_arm64ec_CFLAGS)' \
-	    -e '/^arm64ec_CXXFLAGS/c arm64ec_CXXFLAGS = $$($(2)_arm64ec_INCFLAGS) -std=c++17 $$($(2)_CFLAGS) $$(arm64ec_CFLAGS) $$(CFLAGS) $$($(2)_arm64ec_CFLAGS)' \
+	    -e '/^arm64ec_CFLAGS/c arm64ec_CFLAGS = $$($(2)_arm64ec_INCFLAGS) $$(CFLAGS) $$($(2)_CFLAGS) $$(arm64ec_CFLAGS) $$($(2)_arm64ec_CFLAGS)' \
+	    -e '/^arm64ec_CPPFLAGS/c arm64ec_CPPFLAGS = $$($(2)_arm64ec_INCFLAGS) $$(CFLAGS) $$($(2)_CFLAGS) $$(arm64ec_CFLAGS) $$($(2)_arm64ec_CFLAGS)' \
+	    -e '/^arm64ec_CXXFLAGS/c arm64ec_CXXFLAGS = $$($(2)_arm64ec_INCFLAGS) -std=c++17 $$(CFLAGS) $$($(2)_CFLAGS) $$(arm64ec_CFLAGS) $$($(2)_arm64ec_CFLAGS)' \
 	    -e '/^arm64ec_LDFLAGS/c arm64ec_LDFLAGS = $$($(2)_arm64ec_LIBFLAGS) $$(arm64ec_LDFLAGS) $$(LDFLAGS)' \
 	    \
 	    -e '/^PE_ARCHS/s/aarch64//' \
