@@ -26,14 +26,6 @@ jobs:
             cflags: -O3 -march=haswell -mno-rdrnd --param=l1-cache-size=32 --param=avoid-fma-max-bits=128
             rustflags: -Copt-level=3 -Ctarget-cpu=haswell -Ctarget-feature=-rdrand -Ccodegen-units=1
 
-          - name: ${{ github.ref_name }}-x86_64-llvm
-            cflags: -O3 -march=nocona -mtune=core-avx2
-            rustflags: -Copt-level=3 -Ctarget-cpu=nocona -Ccodegen-units=1
-            configure: >-
-              --without-nvidia-libs
-              --without-tts
-              --proton-sdk-image=registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64-llvm:4.0.20260714.251823-0
-
           - name: ${{ github.ref_name }}-x86_64_v3-llvm
             cflags: -O3 -march=haswell -mno-rdrnd
             rustflags: -Copt-level=3 -Ctarget-cpu=haswell -Ctarget-feature=-rdrand -Ccodegen-units=1
@@ -87,7 +79,6 @@ jobs:
         include:
           - name: ${{ github.ref_name }}-x86_64
           - name: ${{ github.ref_name }}-x86_64_v3
-          - name: ${{ github.ref_name }}-x86_64-llvm
           - name: ${{ github.ref_name }}-x86_64_v3-llvm
           - name: ${{ github.ref_name }}-arm64
     uses: ./.github/workflows/_job_upload.yml
