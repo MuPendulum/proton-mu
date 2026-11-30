@@ -1,0 +1,27 @@
+From efcabc8f0863d5347a1b47b3a234b6240a5e0141 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?R=C3=A9mi=20Bernon?= <rbernon@codeweavers.com>
+Date: Tue, 18 Aug 2026 09:19:17 +0200
+Subject: [PATCH] imm32: Explicitly link against kernel32 before kernelbase.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Based on patches Bernhard Übelacker and Alex Henrie, thanks!
+
+Wine-Bug: https://bugs.winehq.org/show_bug.cgi?id=60117
+---
+ dlls/imm32/Makefile.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/dlls/imm32/Makefile.in b/dlls/imm32/Makefile.in
+index 5f758686c58..36bb2efed54 100644
+--- a/dlls/imm32/Makefile.in
++++ b/dlls/imm32/Makefile.in
+@@ -1,6 +1,6 @@
+ MODULE    = imm32.dll
+ IMPORTLIB = imm32
+-IMPORTS   = user32 gdi32 advapi32 kernelbase win32u
++IMPORTS   = user32 gdi32 advapi32 kernel32 kernelbase win32u
+ DELAYIMPORTS = ole32
+ 
+ SOURCES = \
