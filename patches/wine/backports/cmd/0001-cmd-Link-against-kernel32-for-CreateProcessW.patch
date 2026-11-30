@@ -1,0 +1,25 @@
+From 74b2fe4b51e1118159989b86f5216fb8c856dbd9 Mon Sep 17 00:00:00 2001
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Date: Mon, 13 Apr 2026 05:25:23 +0200
+Subject: [PATCH] cmd: Link against kernel32 for CreateProcessW.
+
+CodeQL's Detours-based tracer hooks CreateProcessW in kernel32. Since cmd imports it directly from
+kernelbase, child processes started by cmd bypass the hook. Fix this by just putting kernel32 before
+kernelbase in IMPORTS so that these calls go through the entry point the tracer hooks.
+
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+---
+ programs/cmd/Makefile.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/programs/cmd/Makefile.in b/programs/cmd/Makefile.in
+index cc913733c8b..343fe595266 100644
+--- a/programs/cmd/Makefile.in
++++ b/programs/cmd/Makefile.in
+@@ -1,5 +1,5 @@
+ MODULE    = cmd.exe
+-IMPORTS   = shell32 user32 advapi32 kernelbase
++IMPORTS   = shell32 user32 advapi32 kernel32 kernelbase
+ 
+ EXTRADLLFLAGS = -mconsole -municode
+ 
